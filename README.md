@@ -1,8 +1,22 @@
 # apple-account-migration
 
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/tag/mucahitimre/apple-account-migration?label=release)](https://github.com/mucahitimre/apple-account-migration/tags)
+[![Type: documentation](https://img.shields.io/badge/type-documentation-blue.svg)](#repository-layout)
+[![Based on: 1 real migration](https://img.shields.io/badge/based%20on-1%20real%20migration-orange.svg)](docs/tested-environment.md)
+
 A safety-first, phase-by-phase method for moving your personal Apple services from one Apple Account to another, while the old account stays in use for Apple Developer work. It is written for people who let AI assistants help with planning, checking and routine commands, but keep every decision and every irreversible step in human hands.
 
+**[Safety model](docs/safety-model.md)** · **[Lessons learned](docs/lessons-learned.md)** · **[Phases](#how-it-works)** · **[Templates](#getting-started)** · **[Case study](case-studies/001-developer-account-separation.md)** · **[Türkçe](README.tr.md)**
+
 > This is documentation, not software. Nothing here is enforced by a tool. Following it does not guarantee that no data will be lost. This project is not affiliated with, endorsed by or supported by Apple Inc.
+
+## At a glance
+
+- **The human decides.** Every sign-in, merge answer, deletion and payment is done and approved by the account owner.
+- **Backups are checked, not assumed.** Coverage, copy integrity, metadata and restore are four separate questions.
+- **Agents stay in their sandbox.** Anything that needs more is handed to the operator; secrets never reach an agent.
+- **Every claim carries its evidence.** Findings are labelled Documented, Verified, Observed, Reported or Inferred.
 
 ## Who it is for
 
@@ -16,7 +30,23 @@ It is **not** a guide for Managed Apple Accounts, iCloud Photos or iCloud Drive 
 
 Four roles share the work ([docs/roles.md](docs/roles.md)): the **operator** (you) decides and performs every sign-in and irreversible step; a **planner** writes the plan; an independent **reviewer** checks it; an optional **executor** agent runs read-only or approved commands inside its sandbox.
 
-The work runs in ten phases. Each phase lists its prerequisites, allowed and prohibited actions, approval gates, acceptance criteria and reporting:
+The work runs in ten phases. Each phase lists its prerequisites, allowed and prohibited actions, approval gates, acceptance criteria and reporting. Every arrow below is an approval gate: the next phase starts only after the phase report has been reviewed.
+
+```mermaid
+flowchart LR
+    subgraph Prepare
+        P00[00 Account access] --> P01[01 Inventory] --> P02[02 Backup] --> P03[03 Verification]
+    end
+    subgraph Move
+        P04[04 Account transition] --> P05[05 Data migration] --> P06[06 Cloud validation] --> P07[07 Service configuration]
+    end
+    subgraph Prove and clean up
+        P08[08 Acceptance tests] --> P09[09 Cleanup]
+    end
+    P03 --> P04
+    P07 --> P08
+```
+
 
 | Phase | File |
 | --- | --- |
